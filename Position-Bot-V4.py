@@ -1,4 +1,16 @@
+import threading, os
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b"Bot is online!")
+    def log_message(self, *a): pass
+
+def keep_alive():
+    port = int(os.environ.get("PORT", 10000))
+    HTTPServer(("0.0.0.0", port), H).serve_forever()
+
+threading.Thread(target=keep_alive, daemon=True).start()
 # Everspell RP - /position bot v4 - NO REACTIONS, text board only
 import os
 import discord
